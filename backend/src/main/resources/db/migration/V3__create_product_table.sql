@@ -1,0 +1,6 @@
+CREATE TABLE product (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    category VARCHAR(255) NOT NULL ,
+    unit_type VARCHAR(255)
+);

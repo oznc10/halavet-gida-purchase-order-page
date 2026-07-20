@@ -1,0 +1,7 @@
+CREATE TABLE supplier (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    mail VARCHAR(255) NOT NULL UNIQUE,
+    CONSTRAINT chk_mail CHECK(mail LIKE '_%@%.com'),
+    phone VARCHAR(255) NOT NULL UNIQUE
+);
