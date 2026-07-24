@@ -1,5 +1,5 @@
 CREATE TABLE purchase_order (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     supplier_id BIGINT NOT NULL,
     FOREIGN KEY (supplier_id) REFERENCES supplier(id),
     customer_id BIGINT NOT NULL,
@@ -7,6 +7,7 @@ CREATE TABLE purchase_order (
     product_id BIGINT NOT NULL,
     FOREIGN KEY (product_id) REFERENCES product(id),
     order_quantity BIGINT NOT NULL,
+    order_date DATE NOT NULL,
     unit_price DECIMAL(19,2) NOT NULL,
     payment_method VARCHAR(20) NOT NULL,
     CONSTRAINT chk_payment_method CHECK(payment_method IN ('CASH','CREDIT_CARD')),

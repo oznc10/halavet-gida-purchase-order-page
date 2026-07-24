@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h1>Stoklar</h1>
+  <button mat-flat-button color="primary" (click)="openAddDialog()">
+    <mat-icon>add</mat-icon>
+    Yeni Stok Ekle
+  </button>
+</div>
+
+<div class="table-container">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="productName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Ürün</th>
+      <td mat-cell *matCellDef="let row">{{ row.productName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="currentQuantity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-right">Mevcut Miktar</th>
+      <td mat-cell *matCellDef="let row" class="text-right">{{ row.currentQuantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="minThreshold">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-right">Minimum Eşik</th>
+      <td mat-cell *matCellDef="let row" class="text-right">{{ row.minThreshold }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>İşlemler</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button class="action-btn-edit" (click)="openEditDialog(row)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="action-btn-delete" (click)="deleteItem(row.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]"></mat-paginator>
+</div>

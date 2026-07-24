@@ -1,0 +1,101 @@
+.dashboard-grid {
+  display: grid;
+  gap: 24px;
+}
+
+// Satır 1 — KPI kartları
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.kpi-card {
+  border-radius: 12px;
+
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .kpi-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+
+    &.primary {
+      color: var(--app-color-primary);
+    }
+
+    &.pending {
+      color: var(--app-color-pending);
+    }
+
+    &.error {
+      color: var(--app-color-error);
+    }
+
+    &.success {
+      color: var(--app-color-success);
+    }
+  }
+
+  .kpi-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kpi-label {
+    font-size: 13px;
+    color: var(--app-color-text-body);
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--app-color-text-heading);
+  }
+}
+
+// Satır 2 — Pasta grafikler
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.chart-card {
+  border-radius: 12px;
+
+  mat-card-title {
+    display: block;
+    text-align: center;
+  }
+}
+
+.chart-container {
+  // Sabit bir height (sadece max-height degil) zorunlu: Chart.js
+  // responsive:true modunda canvas'i olcerken parent'in yuksekligi
+  // henuz grid/flex layout tarafindan hesaplanmamissa (ozellikle
+  // sayfaya route degisikligiyle girildiginde) container 0 yukseklikte
+  // olculebilir ve grafik bombos kalir. Sabit height, layout'un
+  // tamamlanmasini beklemeden boyutu garanti eder.
+  position: relative;
+  height: 300px;
+  max-height: 300px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Satır 3 — Son işlemler tablosu
+.recent-orders-card {
+  grid-column: 1 / -1;
+  border-radius: 12px;
+
+  table {
+    width: 100%;
+  }
+}

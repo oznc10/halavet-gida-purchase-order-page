@@ -1,0 +1,26 @@
+.confirm-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 24px 0;
+}
+
+.confirm-dialog-icon {
+  color: var(--app-color-error);
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+h2[mat-dialog-title] {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.confirm-dialog-warning {
+  color: #94A3B8;
+  font-size: 13px;
+  margin-top: 8px;
+}

@@ -7,15 +7,15 @@ import jakarta.persistence.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Stock {
+public class Stock implements ICommon<Stock,Long> {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id",referencedColumnName = "id",nullable = false)
     private Product product;
     @Column(name = "current_quantity",nullable = false)
-    private int current_quantity;
+    private int currentQuantity;
     @Column(name = "min_threshold",nullable = false)
-    private int min_threshold;
+    private int minThreshold;
 }

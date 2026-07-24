@@ -1,0 +1,235 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+// ---------------------------------------------------------------------------
+// Halavet Gida - Kurumsal Renk Paleti (SCSS degiskenleri)
+// Bu degiskenler, projedeki tum component .scss dosyalarinda
+// @use '../../../styles/variables' as vars; seklinde import edilip
+// vars.$color-primary gibi kullanilabilir. Global stiller icin de
+// asagida CSS custom property (--app-*) olarak tekrar tanimlanmislardir,
+// cunku component-level SCSS degiskenleri derleme ananinda cozulur ve
+// calisma zamaninda (runtime) tema degisikligi icin CSS variable gerekir.
+$color-primary: #0A21C0;
+$color-secondary: #E11D48;
+$color-background: #F8FAFC;
+$color-surface: #FFFFFF;
+$color-text-heading: #0F172A;
+$color-text-body: #334155;
+$color-success: #10B981;
+$color-pending: #F59E0B;
+$color-error: #EF4444;
+$color-sidenav-bg: rgb(66, 140, 201);
+$color-sidenav-bg-active: rgb(53, 112, 161);
+$color-sidenav-text: #FFFFFF;
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: (
+      plain-family: 'Poppins, Roboto, "Helvetica Neue", Arial, sans-serif',
+      brand-family: 'Poppins, Roboto, "Helvetica Neue", Arial, sans-serif',
+    ),
+    density: 0,
+  ));
+
+  // Halavet Gida marka renklerini CSS custom property olarak disa aciyoruz.
+  // Material'in kendi --mat-sys-* degiskenlerini ezmek yerine, ayri bir
+  // --app-* namespace'i kullanmak Material bilesenlerinin (mat-button,
+  // mat-toolbar vb.) beklenmedik kirilmalar yasamasini engeller; ozel
+  // component'lerimiz (nav-bar, dashboard, form dialoglari) bu degiskenleri
+  // dogrudan kullanabilir.
+  --app-color-primary: #{$color-primary};
+  --app-color-secondary: #{$color-secondary};
+  --app-color-background: #{$color-background};
+  --app-color-surface: #{$color-surface};
+  --app-color-text-heading: #{$color-text-heading};
+  --app-color-text-body: #{$color-text-body};
+  --app-color-success: #{$color-success};
+  --app-color-pending: #{$color-pending};
+  --app-color-error: #{$color-error};
+  --app-color-sidenav-bg: #{$color-sidenav-bg};
+  --app-color-sidenav-bg-active: #{$color-sidenav-bg-active};
+  --app-color-sidenav-text: #{$color-sidenav-text};
+  --app-font-family: 'Poppins', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--app-color-background);
+  color: var(--app-color-text-body);
+  font-family: var(--app-font-family);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+
+// Baslik elemanlari icin kurumsal koyu lacivert/siyah tonu ve Inter fontu.
+h1, h2, h3, h4, h5, h6 {
+  color: var(--app-color-text-heading);
+  font-family: var(--app-font-family);
+}
+
+// Tum liste sayfalarinda (Siparisler, Tedarikciler, Musteriler, Urunler,
+// Stoklar) sayfa basligi ile "Yeni Ekle" butonunu ayni satirda, uclara
+// yaslanmis sekilde gostermek icin ortak wrapper.
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 10px;
+    background-color: rgba(10, 33, 192, 0.06);
+  }
+}
+
+/* You can add global styles to this file, and also import other style files */
+
+// mat-dialog icinde acilan mat-datepicker/mat-select gibi CDK overlay
+// popup'larinin, dialog'un arkasinda kalmamasi icin overlay container'in
+// z-index'ini garanti altina alir. cdk-overlay-container document.body'nin
+// sonuna eklendigi icin bu kural component seviyesinde degil, global olarak
+// tanimlanmali (component'e ozel ::ng-deep bu elemente ulasamaz).
+.cdk-overlay-container {
+  z-index: 1100;
+}
+
+// Angular Material 3 (MDC tabanli) snackbar'da panelClass, disariki
+// .mat-mdc-snack-bar-container elemanina eklenir; gercek arka plan/metin
+// rengini vermek icin bunun icindeki .mat-mdc-snackbar-surface elemanini
+// hedeflemek gerekiyor, sadece CSS custom property tanimlamak yetmiyor.
+.mat-mdc-snack-bar-container.snackbar-success .mat-mdc-snackbar-surface,
+.mat-mdc-snack-bar-container.snackbar-error .mat-mdc-snackbar-surface {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  padding: 0 !important;
+}
+
+.mat-mdc-snack-bar-container.snackbar-success .mat-mdc-snackbar-surface {
+  border-left: 4px solid var(--app-color-success) !important;
+}
+
+.mat-mdc-snack-bar-container.snackbar-error .mat-mdc-snackbar-surface {
+  border-left: 4px solid var(--app-color-error) !important;
+}
+
+.mat-mdc-snack-bar-container .snackbar-icon {
+  color: inherit;
+}
+
+.mat-mdc-snack-bar-container.snackbar-success .snackbar-icon {
+  color: var(--app-color-success);
+}
+
+.mat-mdc-snack-bar-container.snackbar-error .snackbar-icon {
+  color: var(--app-color-error);
+}
+
+// ---------------------------------------------------------------------------
+// Global Tablo Stilleri (mat-table)
+// Angular Material 3'te mat-table stilleri CDK/MDC seviyesinde uygulaniyor;
+// component encapsulation bu elemenlere ulasamadigi icin (::ng-deep
+// onerilmedigi ve her component'te tekrar yazmak bakim yukunu artirdigi
+// icin) burada, global olarak tek yerden tanimlaniyor. Tum liste
+// sayfalarinda (Siparisler, Tedarikciler, Musteriler, Urunler, Stoklar,
+// Dashboard'daki Son Islemler tablosu) otomatik olarak gecerli olur.
+.mat-mdc-header-row {
+  background-color: #F1F5F9 !important;
+}
+
+.mat-mdc-header-cell {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-family: var(--app-font-family) !important;
+}
+
+.mat-mdc-row:hover {
+  background-color: #F8FAFC !important;
+}
+
+// Durum Rozetleri
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.status-badge--pending {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #B45309;
+}
+
+.status-badge--approved {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #047857;
+}
+
+.status-badge--delivered {
+  background-color: rgba(30, 58, 138, 0.15);
+  color: #1E3A8A;
+}
+
+.status-badge--cancelled {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #B91C1C;
+}
+
+// Islem butonlari hover renkleri
+.action-btn-edit:hover {
+  color: var(--app-color-primary) !important;
+}
+
+.action-btn-delete:hover {
+  color: var(--app-color-error) !important;
+}
+
+// Sayisal sutunlar saga yasla.
+// mat-sort-header kullanan th'lerde Material, siralama okunu barindiran
+// .mat-sort-header-container adinda bir ic div render ediyor; bu div
+// varsayilan olarak flex + justify-content: flex-start kullaniyor, bu yuzden
+// th'ye sadece text-align: right vermek yetmiyor (metin degil, ic container
+// hala sola yasli kaliyor ve td ile th arasinda gorsel kayma olusuyor).
+// justify-content'i de sağa çekmek gerekiyor.
+.text-right {
+  text-align: right !important;
+
+  .mat-sort-header-container {
+    justify-content: flex-end !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// mat-card genel stillemesi — tum kartlarda (KPI, chart, form dialog,
+// liste sayfalarindaki olasi kartlar) tutarli, yumusak golge ve
+// yuvarlatilmis kose gorunumu.
+.mat-mdc-card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}

@@ -1,6 +1,7 @@
 package com.example.purchase_order_page.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -12,4 +13,6 @@ public interface StockRepository extends JpaRepository<Stock,Long> {
     "JOIN FETCH s.product "
     )
     List<Stock> findStockWithProducts();
+
+    Optional<Stock> findByProduct_Id(Long productId);
 }

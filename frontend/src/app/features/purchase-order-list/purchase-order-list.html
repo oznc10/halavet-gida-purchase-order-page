@@ -1,0 +1,83 @@
+<div class="page-header">
+  <h1>Siparişler</h1>
+  <button mat-flat-button color="primary" (click)="openAddDialog()">
+    <mat-icon>add</mat-icon>
+    Yeni Sipariş Ekle
+  </button>
+</div>
+
+<div class="table-container">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="supplierName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Tedarikçi</th>
+      <td mat-cell *matCellDef="let row">{{ row.supplierName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="customerName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Müşteri</th>
+      <td mat-cell *matCellDef="let row">{{ row.customerName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="productName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Ürün</th>
+      <td mat-cell *matCellDef="let row">{{ row.productName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-right">Miktar</th>
+      <td mat-cell *matCellDef="let row" class="text-right">{{ row.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="unitPrice">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-right">Birim Fiyat</th>
+      <td mat-cell *matCellDef="let row" class="text-right">{{ row.unitPrice }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="totalPrice">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-right">Toplam Fiyat</th>
+      <td mat-cell *matCellDef="let row" class="text-right">{{ row.totalPrice }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="paymentMethod">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Ödeme Tipi</th>
+      <td mat-cell *matCellDef="let row">{{ paymentMethodLabels[row.paymentMethod] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="purchaseStatus">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Durum</th>
+      <td mat-cell *matCellDef="let row">
+        <span class="status-badge" [ngClass]="getStatusClass(row.purchaseStatus)">
+          {{ purchaseStatusLabels[row.purchaseStatus] }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="orderDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Sipariş Tarihi</th>
+      <td mat-cell *matCellDef="let row">{{ row.orderDate }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>İşlemler</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button class="action-btn-edit" (click)="openEditDialog(row)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="action-btn-delete" (click)="deleteOrder(row.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]"></mat-paginator>
+</div>

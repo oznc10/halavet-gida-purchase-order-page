@@ -1,0 +1,12 @@
+<div class="confirm-dialog-header">
+  <mat-icon class="confirm-dialog-icon">warning</mat-icon>
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+</div>
+<mat-dialog-content>
+  <p>{{ data.message }}</p>
+  <p class="confirm-dialog-warning">Bu işlem geri alınamaz.</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="onCancel()">{{ data.cancelText || 'İptal' }}</button>
+  <button mat-flat-button color="warn" (click)="onConfirm()">{{ data.confirmText || 'Onayla' }}</button>
+</mat-dialog-actions>

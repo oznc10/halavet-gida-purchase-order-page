@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ data.item ? 'Tedarikçiyi Düzenle' : 'Yeni Tedarikçi Ekle' }}</h2>
+
+<form class="form-dialog" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <div class="form-grid">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Ad</mat-label>
+      <input matInput formControlName="name">
+      @if (form.get('name')?.touched && form.get('name')?.invalid) {
+        <mat-error>Ad zorunludur</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Mail</mat-label>
+      <input matInput formControlName="mail">
+      @if (form.get('mail')?.touched && form.get('mail')?.invalid) {
+        <mat-error>Mail adresi geçerli formatta olmalı ve .com ile bitmelidir</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefon</mat-label>
+      <input matInput formControlName="phone" maxlength="11">
+      @if (form.get('phone')?.touched && form.get('phone')?.invalid) {
+        <mat-error>Telefon numarası 0 ile başlayan 11 haneli olmalıdır</mat-error>
+      }
+    </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" (click)="onCancel()">İptal</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Kaydet</button>
+  </mat-dialog-actions>
+</form>

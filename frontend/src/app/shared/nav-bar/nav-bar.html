@@ -1,0 +1,56 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="app-sidenav">
+    <div class="logo-area">
+      <span class="sidenav-brand">Halavet <strong>Gıda</strong></span>
+    </div>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/purchase-orders" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>receipt_long</mat-icon>
+        <span matListItemTitle>Siparişler</span>
+      </a>
+      <a mat-list-item routerLink="/suppliers" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>local_shipping</mat-icon>
+        <span matListItemTitle>Tedarikçiler</span>
+      </a>
+      <a mat-list-item routerLink="/customers" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Müşteriler</span>
+      </a>
+      <a mat-list-item routerLink="/products" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>inventory_2</mat-icon>
+        <span matListItemTitle>Ürünler</span>
+      </a>
+      <a mat-list-item routerLink="/stocks" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>warehouse</mat-icon>
+        <span matListItemTitle>Stoklar</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      <span class="toolbar-brand">Halavet <strong>Gıda</strong></span>
+
+      <span class="spacer"></span>
+
+      <div class="profile-area" [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+        <span>Admin Ömer</span>
+      </div>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon color="warn">logout</mat-icon>
+          <span>Çıkış Yap</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <div class="content-wrapper">
+      <ng-content></ng-content>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

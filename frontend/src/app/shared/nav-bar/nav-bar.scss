@@ -1,0 +1,120 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.app-sidenav {
+  width: 260px;
+  background-color: var(--app-color-sidenav-bg);
+  color: var(--app-color-sidenav-text);
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    .sidenav-brand {
+      font-family: var(--app-font-family);
+      font-size: 20px;
+      font-weight: 300;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+
+      strong {
+        font-weight: 700;
+      }
+    }
+  }
+
+  mat-nav-list {
+    padding-top: 8px;
+  }
+
+  // Angular Material 3 (MDC tabanli) mat-nav-list, menu basligi rengini
+  // kendi sistem degiskeni olan --mat-list-list-item-label-text-color
+  // uzerinden okuyor; component'e sadece color: ... vermek bu MDC
+  // degiskenini override etmiyor, bu yuzden yazilar beklenen beyaz yerine
+  // Material'in varsayilan koyu rengiyle kaliyordu. Bu degiskeni de
+  // dogrudan set etmemiz gerekiyor.
+  a[mat-list-item] {
+    --mat-list-list-item-label-text-color: var(--app-color-sidenav-text);
+    --mat-list-list-item-leading-icon-color: var(--app-color-sidenav-text);
+    color: var(--app-color-sidenav-text);
+
+    mat-icon {
+      color: var(--app-color-sidenav-text);
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  .active-link {
+    --mat-list-list-item-label-text-color: #ffffff;
+    --mat-list-list-item-leading-icon-color: #ffffff;
+    background-color: var(--app-color-sidenav-bg-active);
+    border-left: 3px solid var(--app-color-primary);
+    color: #ffffff;
+
+    mat-icon {
+      color: #ffffff;
+    }
+  }
+}
+
+mat-toolbar {
+  background-color: #ffffff;
+  color: var(--app-color-text-heading);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+  .toolbar-brand {
+    font-family: var(--app-font-family);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--app-color-text-heading);
+
+    strong {
+      font-weight: 700;
+      color: var(--app-color-primary);
+    }
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.profile-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 14px 6px 8px;
+  border-radius: 20px;
+  background-color: #F1F5F9;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #E2E8F0;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--app-color-text-heading);
+  }
+
+  mat-icon {
+    color: var(--app-color-primary);
+  }
+}
+
+mat-sidenav-content {
+  background-color: var(--app-color-background);
+}
+
+.content-wrapper {
+  padding: 32px;
+}
