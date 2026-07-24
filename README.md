@@ -1,4 +1,4 @@
-# Halavet Gıda Purchase Order Management Page 📦
+# Halavet Gida Purchase Order Management Page 📦
 
 A full-stack purchase order management system built with Spring Boot and Angular for Halavet Gıda. This project follows clean code and layered architecture principles, showcasing a generic service layer shared across five entities, MapStruct-based DTO mapping, Flyway-managed schema migrations, a global exception-handling layer, and a zoneless, signal-driven Angular frontend.
 
