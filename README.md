@@ -27,6 +27,76 @@ This repository features a complete backend and frontend for managing five core 
 - **Modal-Based CRUD UI**: Every management page (Purchase Orders, Suppliers, Customers, Products, Stocks) follows the same pattern — a Material table with sorting/pagination, an add/edit dialog, and a shared confirmation dialog, all built on one global SCSS design system (corporate color palette, consistent form/dialog/snackbar styling).
 - **Guided Order Creation**: The purchase-order form auto-fills the unit price from the selected product (read-only) and validates that the requested quantity does not exceed the product's currently available stock.
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    UI[Angular SPA<br/>standalone + Signals, zoneless] -->|REST / JSON| C[Controllers<br/>AbstractBaseController]
+    C -->|DTO + @Valid| S[Services<br/>AbstractBaseService]
+    S -->|MapStruct| M[Mappers<br/>DTO ⇄ Entity]
+    S --> R[Spring Data JPA<br/>repositories]
+    R --> DB[(PostgreSQL)]
+    F[Flyway V1–V6] -->|migrations at startup| DB
+    C -.errors.-> X[GlobalExceptionHandler<br/>one ErrorResponse shape]
+```
+
+### Generic layer: one implementation, five entities
+
+```mermaid
+classDiagram
+    class ICommon~E, ID~ { <<interface>> }
+    class IBaseService~ID, E, D~ { <<interface>> }
+    class AbstractBaseService~ID, E, D~ {
+        +getAllRecords() List~D~
+        +getRecordById(ID) D
+        +createRecord(D) D
+        +updateRecord(ID, D) D
+        +deleteRecord(ID)
+    }
+    class IBaseController~ID, D~ { <<interface>> }
+    class AbstractBaseController~ID, E, D~
+    IBaseService <|.. AbstractBaseService
+    IBaseController <|.. AbstractBaseController
+    AbstractBaseController --> IBaseService : delegates to
+    AbstractBaseService <|-- SupplierService
+    AbstractBaseService <|-- CustomerService
+    AbstractBaseService <|-- ProductService
+    AbstractBaseService <|-- StockService
+    AbstractBaseService <|-- PurchaseOrderService
+```
+
+CRUD behaviour is written once. Each concrete service only overrides what is special about its entity: for example, `PurchaseOrderService` adjusts stock and `ProductService` creates the matching stock record. Adding a sixth entity means writing the entity, DTO, mapper and a small subclass, with no copy-pasted CRUD code.
+
+### Data model
+
+```mermaid
+erDiagram
+    SUPPLIER ||--o{ PURCHASE_ORDER : supplies
+    CUSTOMER ||--o{ PURCHASE_ORDER : places
+    PRODUCT ||--o{ PURCHASE_ORDER : "ordered in"
+    PRODUCT ||--|| STOCK : "has exactly one"
+```
+
+Business rules live in the database as well as in code: foreign keys on every order relation, `CHECK` constraints on payment method (`CASH`, `CREDIT_CARD`) and order status (`PENDING`, `APPROVED`, `DELIVERED`, `CANCELLED`), and `ddl-auto=validate` so the application refuses to start if the JPA model and the migrated schema drift apart.
+
+### Request lifecycle: creating a purchase order
+
+1. The Angular form pre-fills the unit price from the chosen product and checks quantity against available stock.
+2. The controller validates the DTO (`@Valid`) and passes it to `PurchaseOrderService`.
+3. In **one transaction**, the service checks stock, throws `InsufficientStockException` if it is too low, decreases the product's stock and saves the order. Updates and deletes restore or re-adjust the stock in the same way, so stock and orders can never get out of sync.
+4. Any failure is turned into a clear HTTP response by `GlobalExceptionHandler` (for example `409 Conflict` when a product is still referenced by an order).
+
+### Scaling considerations
+
+The system was built for a single company's internal use. If usage grew, these are the next steps:
+
+| Growth scenario | Risk | Planned approach |
+|---|---|---|
+| Several users ordering the same product at the same time | Two transactions read the same stock value and oversell | Add optimistic locking (`@Version` on `Stock`) or a conditional `UPDATE ... WHERE current_quantity >= ?` |
+| Thousands of orders | List endpoints return everything | Server-side pagination and filtering (`Pageable`) |
+| Dashboard on every page load | Repeated aggregate queries | Cache dashboard statistics for a short time, or keep them in a summary table |
+| Multiple backend instances | None in the API itself | The API holds no session state, so it can run behind a load balancer |
+
 ## Built With
 
 - **Spring Boot** — Core framework for building the REST API.
